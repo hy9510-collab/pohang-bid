@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포항 조경 공공입찰 · 사이트 모음</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; background: #f4f7f4; color: #1f2a24; line-height: 1.6; padding: 24px; }
+.wrap { max-width: 1060px; margin: 0 auto; }
+header { background: linear-gradient(135deg, #2e7d52, #3da06b); color: #fff; padding: 28px 30px; border-radius: 14px; margin-bottom: 22px; }
+header h1 { font-size: 24px; margin-bottom: 6px; }
+header p { font-size: 14px; opacity: .92; }
+.hint { background: #fff; border: 1px solid #dce6df; border-left: 5px solid #3da06b; border-radius: 10px; padding: 16px 20px; margin-bottom: 24px; font-size: 14px; }
+.hint b { color: #2e7d52; }
+.group-title { font-size: 15px; font-weight: 700; color: #2e7d52; margin: 24px 4px 12px; display: flex; align-items: center; gap: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.card { background: #fff; border: 1px solid #e0e8e2; border-radius: 12px; padding: 18px 18px 16px; display: flex; flex-direction: column; transition: box-shadow .15s, transform .15s; }
+.card:hover { box-shadow: 0 6px 18px rgba(46,125,82,.14); transform: translateY(-2px); }
+.card h3 { font-size: 16px; margin-bottom: 4px; }
+.card .desc { font-size: 13px; color: #5a6b61; margin-bottom: 6px; flex-grow: 1; }
+.card .tip { font-size: 12px; color: #8a9790; margin-bottom: 12px; }
+.card .tip span { background: #eef5f0; color: #2e7d52; padding: 1px 7px; border-radius: 6px; font-weight: 600; }
+.btn { display: inline-block; text-align: center; background: #2e7d52; color: #fff; text-decoration: none; padding: 9px 0; border-radius: 8px; font-size: 14px; font-weight: 600; }
+.btn:hover { background: #256544; }
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; background: #eef5f0; color: #2e7d52; font-weight: 700; }
+footer { margin-top: 28px; font-size: 13px; color: #6b7a71; padding: 16px 4px; border-top: 1px solid #dde6e0; }
+footer b { color: #2e7d52; }
+
+/* ── 탭 공통 ── */
+.calc { background: #fff; border: 1px solid #e0e8e2; border-radius: 12px; padding: 20px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab-btn { padding: 9px 20px; border: 1px solid #cdd9d1; background: #f4f7f4; border-radius: 8px; font-size: 14px; cursor: pointer; color: #5a6b61; font-weight: 600; }
+.tab-btn.active { background: #2e7d52; color: #fff; border-color: #2e7d52; }
+.tab-btn:hover:not(.active) { background: #eef5f0; border-color: #3da06b; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── 탭① 계산기 ── */
+.calc-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; align-items: end; }
+.calc-form label { font-size: 13px; color: #3a4a41; font-weight: 600; display: flex; flex-direction: column; gap: 5px; }
+.calc-form .opt { font-weight: 400; color: #9aa79f; font-size: 11px; }
+.calc-form input { padding: 9px 10px; border: 1px solid #cdd9d1; border-radius: 8px; font-size: 14px; }
+.calc-form input:focus { outline: none; border-color: #3da06b; }
+.calc-result { margin-top: 18px; }
+.r-summary { background: #eafaf0; border: 1px solid #b9e2c8; border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.75; margin-bottom: 14px; }
+.r-summary b { color: #2e7d52; }
+.r-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #e3ebe5; }
+.r-row span { width: 120px; color: #5a6b61; font-size: 13px; }
+.r-row b { font-size: 16px; color: #1f2a24; }
+.r-row em { font-size: 12px; color: #9aa79f; font-style: normal; }
+.r-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+.r-table th, .r-table td { border: 1px solid #e3ebe5; padding: 8px 10px; text-align: right; }
+.r-table th { background: #eef5f0; color: #2e7d52; text-align: center; }
+.r-table td:first-child, .r-table th:first-child { text-align: center; }
+.r-mine { background: #eef5f0; border-radius: 8px; padding: 12px 14px; font-size: 14px; margin-bottom: 12px; }
+.r-mine b { color: #2e7d52; }
+.warn { font-size: 12px; color: #8a6d3b; background: #fcf8e3; border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+.green-btn { background: #2e7d52; color: #fff; border: none; padding: 11px 0; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.green-btn:hover { background: #256544; }
+
+/* ── 탭② 통계 ── */
+.bid-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 12px; }
+.bid-table th { background: #eef5f0; color: #2e7d52; padding: 7px 8px; border: 1px solid #e3ebe5; text-align: center; font-size: 12px; }
+.bid-table td { border: 1px solid #e3ebe5; padding: 3px; }
+.bid-table input { width: 100%; padding: 6px 7px; border: none; border-radius: 4px; font-size: 13px; background: #fafcfa; }
+.bid-table input:focus { outline: 1px solid #3da06b; background: #fff; }
+.del-btn { background: #f0ebe8; border: none; color: #a0544a; border-radius: 4px; padding: 5px 9px; cursor: pointer; font-size: 13px; }
+.del-btn:hover { background: #e8d5d0; }
+.row-btns { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.add-btn { padding: 9px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: #eef5f0; color: #2e7d52; }
+.add-btn:hover { background: #d8eee1; }
+.clear-btn { padding: 9px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: #f0ebe8; color: #a0544a; }
+.clear-btn:hover { background: #e8d5d0; }
+.stat-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 14px 0; }
+.stat-item { background: #eef5f0; border-radius: 10px; padding: 12px 14px; text-align: center; }
+.stat-item .s-label { font-size: 11px; color: #5a6b61; }
+.stat-item .s-val { font-size: 18px; font-weight: 700; color: #2e7d52; }
+.dist-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+.dist-table th, .dist-table td { border: 1px solid #e3ebe5; padding: 7px 10px; }
+.dist-table th { background: #eef5f0; color: #2e7d52; }
+.dist-bar { background: #3da06b; height: 10px; border-radius: 4px; display: inline-block; min-width: 2px; vertical-align: middle; }
+
+/* ── 탭④ 사정율 분석 ── */
+.sj-area { width: 100%; min-height: 80px; padding: 10px 12px; border: 1px solid #cdd9d1; border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical; }
+.sj-area:focus { outline: none; border-color: #3da06b; }
+
+/* ── 탭③ 공고 연결 ── */
+.t3-block { background: #f8fbf9; border: 1px solid #e0e8e2; border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.t3-block h4 { font-size: 14px; font-weight: 700; color: #2e7d52; margin-bottom: 10px; }
+.t3-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.t3-input { flex: 1; min-width: 180px; padding: 9px 10px; border: 1px solid #cdd9d1; border-radius: 8px; font-size: 14px; }
+.t3-input:focus { outline: none; border-color: #3da06b; }
+.t3-btn { padding: 9px 16px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.t3-btn.green { background: #2e7d52; color: #fff; }
+.t3-btn.green:hover { background: #256544; }
+.t3-btn.gray { background: #eef5f0; color: #2e7d52; }
+.t3-btn.gray:hover { background: #d8eee1; }
+.t3-note { font-size: 12px; color: #8a9790; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>포항 조경 공공입찰 · 사이트 모음</h1>
+    <p>입찰 사이트 모음 + 투찰율 분석 — 기준일 2026-06-22</p>
+  </header>
+
+  <div class="hint">
+    각 사이트의 <b>[사이트 열기]</b> 버튼을 누르면 새 탭으로 열립니다.
+    공고가 가장 많이 모이는 곳은 <b>나라장터</b>이며, 검색창에 <b>"조경"</b> 입력 + 지역을 <b>경상북도</b>로 두면 빠릅니다.
+  </div>
+
+  <div class="group-title">① 핵심 — 여기부터 보세요</div>
+  <div class="grid">
+    <div class="card">
+      <h3>나라장터 (G2B) <span class="badge">필수</span></h3>
+      <div class="desc">중앙부처·지자체·공공기관 공공입찰 대부분이 모이는 핵심 사이트.</div>
+      <div class="tip">검색어 <span>조경</span> · 지역 <span>경상북도</span></div>
+      <a class="btn" href="https://www.g2b.go.kr/index.jsp" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+    <div class="card">
+      <h3>G2B플러스 <span class="badge">검색 쉬움</span></h3>
+      <div class="desc">나라장터 공고를 키워드로 편하게 검색하는 무료 서비스.</div>
+      <div class="tip">검색어 <span>조경</span> · 지역 <span>경북</span></div>
+      <a class="btn" href="https://www.g2bplus.kr/" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+  </div>
+
+  <div class="group-title">② 지자체 자체 공고</div>
+  <div class="grid">
+    <div class="card">
+      <h3>경상북도청</h3>
+      <div class="desc">경상북도 본청 고시·공고·입찰 정보.</div>
+      <div class="tip">사이트 내 검색 <span>조경</span></div>
+      <a class="btn" href="https://www.gb.go.kr/" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+    <div class="card">
+      <h3>포항시청</h3>
+      <div class="desc">포항시 고시·공고 및 입찰 정보.</div>
+      <div class="tip">사이트 내 검색 <span>조경</span></div>
+      <a class="btn" href="https://www.pohang.go.kr/" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+  </div>
+
+  <div class="group-title">③ 공기업 전자조달</div>
+  <div class="grid">
+    <div class="card">
+      <h3>LH 전자조달 (e-Bid)</h3>
+      <div class="desc">한국토지주택공사 시설공사·용역 입찰공고. 단지 조경공사 발주 잦음.</div>
+      <div class="tip">입찰공고조회에서 <span>조경</span></div>
+      <a class="btn" href="https://ebid.lh.or.kr/" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+    <div class="card">
+      <h3>한국도로공사</h3>
+      <div class="desc">고속도로 조경·환경 공사. 다수 공고는 나라장터에도 게시됨.</div>
+      <div class="tip">누리집 입찰정보 확인</div>
+      <a class="btn" href="https://www.ex.co.kr/" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+  </div>
+
+  <div class="group-title">④ 기타 (로그인·인증 필요)</div>
+  <div class="grid">
+    <div class="card">
+      <h3>학교장터 (S2B)</h3>
+      <div class="desc">학교 조경·조경관리 발주. 이용에 회원가입·인증이 필요.</div>
+      <div class="tip">검색어 <span>조경</span></div>
+      <a class="btn" href="https://www.s2b.kr/" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+    <div class="card">
+      <h3>국방전자조달 (D2B)</h3>
+      <div class="desc">부대 조경공사 등 군 발주. 이용에 공인인증서 로그인이 필요.</div>
+      <div class="tip">검색어 <span>조경</span></div>
+      <a class="btn" href="https://www.d2b.go.kr/" target="_blank" rel="noopener">사이트 열기</a>
+    </div>
+  </div>
+
+  <!-- ══ 투찰율 분석 ══ -->
+  <div class="group-title">투찰율 분석</div>
+  <div class="calc">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="1" onclick="switchTab(1)">① 기초금액 분석</button>
+      <button class="tab-btn" data-tab="2" onclick="switchTab(2)">② 과거 낙찰 통계</button>
+      <button class="tab-btn" data-tab="4" onclick="switchTab(4)">③ 사정율 분석 <span class="badge" style="background:#fff3d9;color:#a07a2e">정밀</span></button>
+      <button class="tab-btn" data-tab="3" onclick="switchTab(3)">④ 공고 연결</button>
+    </div>
+
+    <!-- 탭① -->
+    <div id="tab1" class="tab-panel active">
+      <div class="calc-form">
+        <label>기초금액 (원)
+          <input id="basePrice" type="text" inputmode="numeric" placeholder="예: 1,200,000,000">
+        </label>
+        <label>낙찰하한율 (%)
+          <input id="lowRate" type="number" step="0.001" value="87.745">
+        </label>
+        <label>예가 변동폭 (±%)
+          <input id="band" type="number" step="0.1" value="2">
+        </label>
+        <label>내 투찰율 (%) <span class="opt">선택</span>
+          <input id="myRate" type="number" step="0.001" placeholder="예: 88.2">
+        </label>
+        <button class="green-btn" onclick="runCalc()">계산하기</button>
+      </div>
+      <div id="calcResult" class="calc-result" style="display:none;"></div>
+    </div>
+
+    <!-- 탭② -->
+    <div id="tab2" class="tab-panel">
+      <div class="row-btns">
+        <button class="add-btn" onclick="addRow()">+ 행 추가</button>
+        <button class="clear-btn" onclick="clearRows()">전체 초기화</button>
+        <button class="green-btn" style="padding:9px 20px;font-size:14px;" onclick="calcStats()">통계 분석</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="bid-table">
+          <thead>
+            <tr>
+              <th style="width:22%">공고명 (선택)</th>
+              <th style="width:22%">기초금액 (원)</th>
+              <th style="width:22%">낙찰금액 (원)</th>
+              <th style="width:18%">낙찰투찰율 (%)<br><span style="font-weight:400;color:#8a9790">기초/낙찰금액 입력 시 자동계산</span></th>
+              <th style="width:6%"></th>
+            </tr>
+          </thead>
+          <tbody id="bidRows"></tbody>
+        </table>
+      </div>
+      <div id="statResult" style="display:none;"></div>
+    </div>
+
+    <!-- 탭④ 사정율 분석 -->
+    <div id="tab4" class="tab-panel">
+      <div class="hint" style="margin-bottom:16px;">
+        <b>사정율</b>이란 예정가격이 기초금액보다 얼마나 높거나 낮게 뽑혔는지를 % 로 나타낸 값입니다.
+        (예: +1.5% = 예정가격이 기초금액보다 1.5% 높음)<br>
+        베스트입찰 같은 화면의 <b>사정율 차트 숫자</b>나 과거 개찰결과의 사정율을 모아 넣으면,
+        평균·편차를 계산해 <b>예가가 어느 쪽으로 쏠리는지</b>를 반영한 투찰율을 제안합니다.
+      </div>
+      <div class="calc-form" style="margin-bottom:14px;">
+        <label>기초금액 (원)
+          <input id="sjBase" type="text" inputmode="numeric" placeholder="예: 1,200,000,000">
+        </label>
+        <label>낙찰하한율 (%)
+          <input id="sjLow" type="number" step="0.001" value="87.745">
+        </label>
+      </div>
+      <label style="font-size:13px;color:#3a4a41;font-weight:600;display:block;margin-bottom:6px;">
+        최근 사정율 값들 (%) — 쉼표·공백·줄바꿈으로 구분
+      </label>
+      <textarea id="sjValues" class="sj-area" placeholder="예: -1.3, -0.8, -0.2, 0.4, 0.9, 1.2, 1.7"></textarea>
+      <div class="row-btns" style="margin-top:12px;">
+        <button class="green-btn" style="padding:9px 22px;font-size:14px;" onclick="runSajeong()">사정율 분석</button>
+        <button class="clear-btn" onclick="document.getElementById('sjValues').value='';document.getElementById('sjResult').style.display='none';">지우기</button>
+      </div>
+      <div id="sjResult" class="calc-result" style="display:none;"></div>
+    </div>
+
+    <!-- 탭③ -->
+    <div id="tab3" class="tab-panel">
+      <div class="t3-block">
+        <h4>공고 검색 — 공고번호 또는 키워드로 바로 찾기</h4>
+        <div class="t3-row">
+          <input id="bidSearch" class="t3-input" type="text" placeholder="공고번호 또는 키워드 (예: 포항 조경)">
+          <button class="t3-btn green" onclick="searchBid('google')">나라장터 구글 검색</button>
+          <button class="t3-btn gray" onclick="searchBid('g2bplus')">G2B플러스 열기</button>
+        </div>
+        <div class="t3-note">* 나라장터 구글 검색: 공고번호나 키워드로 구글에서 나라장터 공고를 바로 찾습니다.<br>
+        * G2B플러스 열기: 사이트가 열리면 직접 검색창에 키워드를 넣으세요.</div>
+      </div>
+      <div class="t3-block">
+        <h4>기초금액 빠른 채우기 → 탭①에 자동 적용</h4>
+        <div class="t3-row">
+          <input id="t3Base" class="t3-input" type="text" inputmode="numeric" placeholder="공고에서 확인한 기초금액 (원)">
+          <button class="t3-btn green" onclick="applyToTab1()">탭①에 적용 후 이동</button>
+        </div>
+        <div class="t3-note">* 나라장터나 각 사이트에서 공고를 보고 기초금액을 확인한 뒤, 여기에 붙여넣으면 탭① 계산기에 자동으로 채워집니다.</div>
+      </div>
+    </div>
+  </div><!-- /.calc -->
+
+  <footer>
+    <b>참고</b> — 우선 나라장터·G2B플러스에서 "조경"으로 확인하고, 누락이 걱정되면 각 기관 사이트를 둘러보세요.
+    링크가 바뀌어 안 열리면 알려주시면 고쳐드립니다.
+  </footer>
+
+</div><!-- /.wrap -->
+<script>
+// ── 공통 유틸 ──
+function won(n){ return Math.round(n).toLocaleString('ko-KR')+'원'; }
+function parseNum(s){ return Number(String(s).replace(/[^\d.]/g,'')); }
+function commaFmt(el){
+  el.addEventListener('input',function(e){
+    var v=e.target.value.replace(/[^\d]/g,'');
+    e.target.value=v?Number(v).toLocaleString('ko-KR'):'';
+  });
+}
+
+// ── 탭 전환 ──
+function switchTab(n){
+  document.querySelectorAll('.tab-btn').forEach(function(b){
+    b.classList.toggle('active', Number(b.dataset.tab)===n);
+  });
+  for(var i=1;i<=4;i++){
+    var p=document.getElementById('tab'+i);
+    if(p) p.classList.toggle('active',i===n);
+  }
+}
+
+// ── 탭① 기초금액 분석 ──
+commaFmt(document.getElementById('basePrice'));
+function passProb(rate,lowR,bandR){
+  var crit=(rate/100)/lowR;
+  return Math.max(0,Math.min(1,(crit-(1-bandR))/(2*bandR)));
+}
+function runCalc(){
+  var base=parseNum(document.getElementById('basePrice').value);
+  var low=Number(document.getElementById('lowRate').value);
+  var band=Number(document.getElementById('band').value);
+  var myRaw=document.getElementById('myRate').value;
+  var out=document.getElementById('calcResult');
+  out.style.display='block';
+  if(!base||!low){out.innerHTML='<p class="warn">기초금액과 낙찰하한율을 입력하세요.</p>';return;}
+  var lowR=low/100, bandR=band/100;
+  var baseLine=base*lowR;
+  var pgaMin=base*(1-bandR), pgaMax=base*(1+bandR);
+  var r80=low*(1+0.6*bandR), amt80=base*r80/100;
+  var h='';
+  h+='<div class="r-summary"><b>분석 요약</b><br>'
+    +'기초금액 '+won(base)+', 낙찰하한율 '+low+'% 기준입니다.<br>'
+    +'예정가격이 기초금액과 같다면 <b>낙찰선은 '+won(baseLine)+'</b> (투찰율 '+low+'%)입니다.<br>'
+    +'통과 가능성을 약 80%까지 올리려면 <b>투찰율 약 '+r80.toFixed(2)+'% ('+won(amt80)+')</b>가 필요합니다. 다만 금액이 올라가면 최저가 경쟁에선 불리할 수 있습니다.';
+  if(myRaw){
+    var mp=passProb(Number(myRaw),lowR,bandR)*100;
+    var v=mp>=75?'안정권':mp>=50?'균형(보통)':mp>=25?'다소 공격적':'낙찰하한 미달 위험';
+    h+='<br>입력하신 투찰율 <b>'+Number(myRaw)+'%</b> → 통과 가능성 약 <b>'+mp.toFixed(0)+'%</b>, <b>'+v+'</b>입니다.';
+  }
+  h+='</div>';
+  h+='<div class="r-row"><span>낙찰선 기준가</span><b>'+won(baseLine)+'</b><em>투찰율 '+low+'% (예정가격=기초금액 가정)</em></div>';
+  h+='<div class="r-row"><span>예정가격 범위</span><b>'+won(pgaMin)+' ~ '+won(pgaMax)+'</b><em>±'+band+'%</em></div>';
+  h+='<div class="r-row"><span>낙찰하한가 범위</span><b>'+won(pgaMin*lowR)+' ~ '+won(pgaMax*lowR)+'</b><em></em></div>';
+  h+='<table class="r-table"><tr><th>투찰율</th><th>투찰금액</th><th>낙찰하한 통과 가능성(근사)</th></tr>';
+  for(var add=0;add<=2.0001;add+=0.5){
+    var rate=low+add;
+    h+='<tr><td>'+rate.toFixed(3)+'%</td><td>'+won(base*rate/100)+'</td><td>'+(passProb(rate,lowR,bandR)*100).toFixed(0)+'%</td></tr>';
+  }
+  h+='</table>';
+  if(myRaw){
+    var my=Number(myRaw), myAmt=base*my/100, diff=myAmt-baseLine;
+    h+='<div class="r-mine">내 투찰율 <b>'+my+'%</b> → 투찰금액 <b>'+won(myAmt)+'</b><br>'
+      +'낙찰하한 통과 가능성(근사) <b>'+(passProb(my,lowR,bandR)*100).toFixed(0)+'%</b> · 낙찰선 대비 '+(diff>=0?'+':'')+won(diff)+'</div>';
+  }
+  h+='<p class="warn">※ 예정가격이 ±'+band+'% 안에서 고르게 나온다고 가정하고 <b>경쟁 업체는 고려하지 않은</b> 근사치입니다. 실제 낙찰은 낙찰하한가 이상 중 최저가입니다. 낙찰하한율·예가변동폭은 <b>공고문</b> 값으로 바꿔 넣으세요.</p>';
+  out.innerHTML=h;
+}
+
+// ── 탭② 과거 낙찰 통계 ──
+var rowId=0;
+function addRow(){
+  rowId++;
+  var id='r'+rowId;
+  var tr=document.createElement('tr');
+  tr.id=id;
+  tr.innerHTML='<td><input type="text" class="b-name" placeholder="공고명"></td>'
+    +'<td><input type="text" class="b-base" inputmode="numeric" placeholder="0"></td>'
+    +'<td><input type="text" class="b-won" inputmode="numeric" placeholder="0"></td>'
+    +'<td><input type="number" class="b-rate" step="0.001" placeholder="또는 직접 입력"></td>'
+    +'<td><button class="del-btn" onclick="this.closest(\'tr\').remove()">×</button></td>';
+  document.getElementById('bidRows').appendChild(tr);
+  commaFmt(tr.querySelector('.b-base'));
+  commaFmt(tr.querySelector('.b-won'));
+}
+function clearRows(){
+  if(confirm('입력한 데이터를 모두 지울까요?')){
+    document.getElementById('bidRows').innerHTML='';
+    document.getElementById('statResult').style.display='none';
+  }
+}
+function calcStats(){
+  var rows=document.querySelectorAll('#bidRows tr');
+  var rates=[];
+  rows.forEach(function(tr){
+    var base=parseNum(tr.querySelector('.b-base').value);
+    var wonAmt=parseNum(tr.querySelector('.b-won').value);
+    var rate=parseNum(tr.querySelector('.b-rate').value);
+    if(rate>0) rates.push(rate);
+    else if(base>0&&wonAmt>0) rates.push(wonAmt/base*100);
+  });
+  var out=document.getElementById('statResult');
+  if(rates.length===0){
+    out.innerHTML='<p class="warn">데이터를 입력하세요. 기초금액+낙찰금액, 또는 낙찰투찰율(%)을 직접 입력하세요.</p>';
+    out.style.display='block'; return;
+  }
+  var sorted=rates.slice().sort(function(a,b){return a-b;});
+  var mean=rates.reduce(function(s,v){return s+v;},0)/rates.length;
+  var min=sorted[0], max=sorted[sorted.length-1];
+  var mid=sorted.length;
+  var median=mid%2===0?(sorted[mid/2-1]+sorted[mid/2])/2:sorted[Math.floor(mid/2)];
+  var bands=[
+    {label:'86% 미만',lo:-Infinity,hi:86,cnt:0},
+    {label:'86%~87%',lo:86,hi:87,cnt:0},
+    {label:'87%~88%',lo:87,hi:88,cnt:0},
+    {label:'88%~89%',lo:88,hi:89,cnt:0},
+    {label:'89%~90%',lo:89,hi:90,cnt:0},
+    {label:'90% 이상',lo:90,hi:Infinity,cnt:0}
+  ];
+  rates.forEach(function(r){
+    for(var i=0;i<bands.length;i++){
+      if(r>=bands[i].lo&&r<bands[i].hi){bands[i].cnt++;break;}
+    }
+  });
+  var maxCnt=Math.max.apply(null,bands.map(function(b){return b.cnt;}));
+  var best=bands.reduce(function(a,b){return b.cnt>a.cnt?b:a;});
+  var h='<div class="stat-box">'
+    +'<div class="stat-item"><div class="s-label">총 건수</div><div class="s-val">'+rates.length+'건</div></div>'
+    +'<div class="stat-item"><div class="s-label">평균 낙찰투찰율</div><div class="s-val">'+mean.toFixed(3)+'%</div></div>'
+    +'<div class="stat-item"><div class="s-label">중앙값</div><div class="s-val">'+median.toFixed(3)+'%</div></div>'
+    +'<div class="stat-item"><div class="s-label">최저</div><div class="s-val">'+min.toFixed(3)+'%</div></div>'
+    +'<div class="stat-item"><div class="s-label">최고</div><div class="s-val">'+max.toFixed(3)+'%</div></div>'
+    +'</div>';
+  h+='<div class="r-summary"><b>분석 요약</b><br>'
+    +'총 '+rates.length+'건 분석 결과, 낙찰투찰율 평균 <b>'+mean.toFixed(3)+'%</b>, 중앙값 <b>'+median.toFixed(3)+'%</b>입니다.<br>';
+  if(best.cnt>0) h+='가장 많은 낙찰이 몰린 구간은 <b>'+best.label+'</b> ('+best.cnt+'건)입니다. 이 구간을 기준으로 투찰하는 전략이 경쟁상 유리할 수 있습니다.';
+  h+='</div>';
+  h+='<table class="dist-table"><tr><th>낙찰투찰율 구간</th><th>건수</th><th>비율</th><th>분포</th></tr>';
+  bands.forEach(function(b){
+    var pct=rates.length>0?Math.round(b.cnt/rates.length*100):0;
+    var bw=maxCnt>0?Math.round(b.cnt/maxCnt*140):0;
+    h+='<tr><td>'+b.label+'</td><td style="text-align:center">'+b.cnt+'건</td>'
+      +'<td style="text-align:center">'+pct+'%</td>'
+      +'<td><span class="dist-bar" style="width:'+bw+'px"></span></td></tr>';
+  });
+  h+='</table><p class="warn">※ 이 통계는 입력하신 데이터 기준이며, 미래 낙찰을 보장하지 않습니다.</p>';
+  out.innerHTML=h; out.style.display='block';
+}
+
+// ── 탭④ 사정율 분석 ──
+commaFmt(document.getElementById('sjBase'));
+// 표준정규 역함수(Acklam 근사) — 목표 통과확률 → z값
+function invNorm(p){
+  if(p<=0) return -1e9; if(p>=1) return 1e9;
+  var a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+  var b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+  var c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+  var d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  var pl=0.02425, ph=1-pl, q, r;
+  if(p<pl){ q=Math.sqrt(-2*Math.log(p)); return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  if(p<=ph){ q=p-0.5; r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  q=Math.sqrt(-2*Math.log(1-p)); return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+}
+function runSajeong(){
+  var vals=(document.getElementById('sjValues').value.match(/-?\d+(\.\d+)?/g)||[]).map(Number);
+  var base=parseNum(document.getElementById('sjBase').value);
+  var low=Number(document.getElementById('sjLow').value);
+  var out=document.getElementById('sjResult');
+  out.style.display='block';
+  if(vals.length<2){ out.innerHTML='<p class="warn">사정율 값을 2개 이상 입력하세요. (예: -1.3, -0.8, 0.4, 1.2)</p>'; return; }
+  if(!low){ out.innerHTML='<p class="warn">낙찰하한율을 입력하세요.</p>'; return; }
+  var n=vals.length;
+  var mean=vals.reduce(function(s,v){return s+v;},0)/n;
+  var variance=vals.reduce(function(s,v){return s+(v-mean)*(v-mean);},0)/(n>1?n-1:1);
+  var sd=Math.sqrt(variance);
+  var sorted=vals.slice().sort(function(a,b){return a-b;});
+  var min=sorted[0], max=sorted[n-1];
+  // 목표 통과확률 → 권장 투찰율
+  // 통과조건: 투찰율 p% ≥ 낙찰하한율 × (1 + 사정율/100)
+  // 목표확률 t 만큼 통과하려면 사정율 s_t = mean + z(t)*sd 까지 커버 → p = low*(1+s_t/100)
+  var targets=[0.5,0.6,0.7,0.8,0.9];
+  var rows=targets.map(function(t){
+    var st=mean+invNorm(t)*sd;
+    var p=low*(1+st/100);
+    return {t:t, p:p};
+  });
+  var rec=rows.find(function(r){return r.t===0.8;});
+  var h='';
+  h+='<div class="stat-box">'
+    +'<div class="stat-item"><div class="s-label">표본 개수</div><div class="s-val">'+n+'개</div></div>'
+    +'<div class="stat-item"><div class="s-label">평균 사정율</div><div class="s-val">'+(mean>=0?'+':'')+mean.toFixed(3)+'%</div></div>'
+    +'<div class="stat-item"><div class="s-label">표준편차</div><div class="s-val">±'+sd.toFixed(3)+'%</div></div>'
+    +'<div class="stat-item"><div class="s-label">최저~최고</div><div class="s-val" style="font-size:14px">'+min.toFixed(2)+' ~ '+max.toFixed(2)+'%</div></div>'
+    +'</div>';
+  h+='<div class="r-summary"><b>분석 요약</b><br>';
+  var tilt = mean>0.05?'예정가격이 기초금액보다 <b>높게</b> 뽑히는 경향(+'+mean.toFixed(2)+'%)이라, 투찰율을 낙찰하한율보다 약간 올려야 통과 확률이 올라갑니다.'
+           : mean<-0.05?'예정가격이 기초금액보다 <b>낮게</b> 뽑히는 경향('+mean.toFixed(2)+'%)이라, 낙찰선도 그만큼 내려갑니다.'
+           : '예정가격이 기초금액 근처에서 고르게 뽑히는 편(평균 거의 0)입니다.';
+  h+=tilt+'<br>편차가 클수록(±'+sd.toFixed(2)+'%) 예측이 어려우므로, 안전하게 가려면 권장 투찰율을 조금 더 올려야 합니다.<br>';
+  h+='통과확률 80% 목표 기준 <b>권장 투찰율 약 '+rec.p.toFixed(3)+'%</b>';
+  if(base) h+=' (투찰금액 약 <b>'+won(base*rec.p/100)+'</b>)';
+  h+='입니다.';
+  h+='</div>';
+  h+='<table class="r-table"><tr><th>목표 통과확률</th><th>권장 투찰율</th>'+(base?'<th>투찰금액</th>':'')+'</tr>';
+  rows.forEach(function(r){
+    h+='<tr><td>'+(r.t*100).toFixed(0)+'%</td><td>'+r.p.toFixed(3)+'%</td>'+(base?'<td>'+won(base*r.p/100)+'</td>':'')+'</tr>';
+  });
+  h+='</table>';
+  h+='<p class="warn">※ 사정율이 <b>정규분포</b>를 따른다고 가정한 확률 최적화입니다. 사정율은 본질적으로 무작위라 <b>예측이 아니라 확률 게임</b>이며, 경쟁 업체 투찰가는 반영하지 않습니다. 표본이 많고 최근 공고일수록 신뢰도가 높습니다.</p>';
+  out.innerHTML=h;
+}
+
+// ── 탭③ 공고 연결 ──
+commaFmt(document.getElementById('t3Base'));
+function searchBid(type){
+  var q=document.getElementById('bidSearch').value.trim();
+  if(!q){alert('공고번호 또는 키워드를 입력하세요.');return;}
+  if(type==='google'){
+    window.open('https://www.google.com/search?q='+encodeURIComponent('나라장터 입찰공고 '+q),'_blank');
+  } else {
+    try{navigator.clipboard.writeText(q);}catch(e){}
+    window.open('https://www.g2bplus.kr/','_blank');
+    setTimeout(function(){alert('G2B플러스가 열렸습니다.\n검색창에 붙여넣기(Ctrl+V)하세요:\n'+q);},400);
+  }
+}
+function applyToTab1(){
+  var v=document.getElementById('t3Base').value.replace(/[^\d]/g,'');
+  if(!v){alert('기초금액을 입력하세요.');return;}
+  document.getElementById('basePrice').value=Number(v).toLocaleString('ko-KR');
+  switchTab(1);
+  document.getElementById('basePrice').focus();
+}
+
+// ── 초기 행 3개 ──
+addRow(); addRow(); addRow();
+</script>
+</body>
+</html>
